@@ -24,9 +24,9 @@ function Produtos() {
       console.error("Erro ao buscar produtos:", erro);
       setProdutosApi([]);
       setErro(
-        "Não foi possível carregar o catálogo atualizado. " +
-        "Estamos exibindo os produtos padrão."
-      );
+  "Não foi possível carregar o catálogo neste momento. " +
+  "Por favor, tente novamente em instantes."
+);
     } finally {
       setCarregando(false);
     }
