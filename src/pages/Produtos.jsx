@@ -11,22 +11,17 @@ function Produtos() {
 
   const [produtosApi, setProdutosApi] = useState([]);
   const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState("");
-
+  
   const carregarProdutos = useCallback(async () => {
     setCarregando(true);
-    setErro("");
-
+    
     try {
       const resposta = await api.get("/produtos");
       setProdutosApi(resposta.data);
     } catch (erro) {
       console.error("Erro ao buscar produtos:", erro);
       setProdutosApi([]);
-      setErro(
-  "Não foi possível carregar o catálogo neste momento. " +
-  "Por favor, tente novamente em instantes."
-);
+     
     } finally {
       setCarregando(false);
     }
@@ -79,15 +74,6 @@ function Produtos() {
         <p className="produtos-status" role="status">
           Carregando produtos...
         </p>
-      )}
-
-      {!carregando && erro && (
-        <div className="produtos-erro" role="alert">
-          <p>{erro}</p>
-          <button type="button" onClick={carregarProdutos}>
-            Tentar novamente
-          </button>
-        </div>
       )}
 
       {!carregando && (
