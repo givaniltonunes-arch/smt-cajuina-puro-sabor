@@ -67,7 +67,8 @@ function Produtos() {
   return (
     <main>
       <section className="produtos-intro">
-        <p>Conheça os produtos da SMT Cajuína Puro Sabor.</p>
+       <h2>Vitrine de Produtos e Preços</h2>
+<p>Conheça nossa linha de cajuínas e escolha seu sabor preferido.</p>
       </section>
 
       {carregando && (
