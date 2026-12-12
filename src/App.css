@@ -1372,3 +1372,91 @@ main#inicio {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
 }
+.checkout-pagamento {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.checkout-pagamento h2 {
+  margin-bottom: 4px;
+}
+
+.checkout-pagamento label {
+  color: #475569;
+  font-weight: 600;
+}
+
+.checkout-pagamento select {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.checkout-pagamento button {
+  margin-top: 8px;
+}
+.pedido-confirmado {
+  margin-top: 28px;
+  padding: 28px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.pedido-confirmado-icone {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.pedido-confirmado h2 {
+  color: #1e293b;
+}
+
+.pedido-confirmado-intro {
+  color: #475569;
+  margin: 12px 0 20px;
+}
+
+.pedido-confirmado-detalhes {
+  max-width: 420px;
+  margin: 0 auto 22px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.pedido-confirmado-detalhes p {
+  margin: 10px 0;
+}
+
+.pedido-confirmado button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
