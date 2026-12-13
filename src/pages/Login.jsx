@@ -43,7 +43,11 @@ const dados = resposta.data;
   localStorage.setItem("usuario", JSON.stringify(dados.usuario));
 
   console.log("Login realizado com sucesso:", dados);
-    window.location.href = "/";
+    if (dados.usuario.tipo === "ADMIN") {
+  window.location.href = "/#admin";
+} else {
+  window.location.href = "/";
+}
   } catch (error) {
     setErro(
       error.response?.data?.mensagem ||

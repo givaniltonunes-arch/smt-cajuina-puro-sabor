@@ -161,7 +161,9 @@ function App() {
       <Login />
       <Cadastro />
       <Carrinho />
-      <Admin />
+      <div id="admin">
+  <Admin />
+</div>
 
       <Footer />
     </>
