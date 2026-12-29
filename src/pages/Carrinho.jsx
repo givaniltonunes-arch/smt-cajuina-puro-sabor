@@ -22,7 +22,7 @@ function Carrinho() {
     
 
     carregarCarrinho();
-    carregarUltimoPedido();
+    
 
     const intervalo = setInterval(carregarCarrinho, 500);
 
