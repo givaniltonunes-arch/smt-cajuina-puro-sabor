@@ -19,58 +19,7 @@ function Carrinho() {
       setCarrinho(dados);
     }
 
-    async function carregarUltimoPedido() {
-      if (!localStorage.getItem("token")) {
-        return;
-      }
-
-      try {
-        const resposta = await api.get("/pedidos/meus-pedidos");
-        const pedidos = resposta.data.pedidos || [];
-
-        const ultimoPedidoConfirmado = pedidos.find(
-          (item) =>
-            item.statusPagamento === "APROVADO_SIMULADO" &&
-            item.statusPedido === "CONFIRMADO"
-        );
-
-        if (!ultimoPedidoConfirmado) {
-          return;
-        }
-
-        const pedidoOcultado = localStorage.getItem(
-          "pedidoConfirmadoOcultado"
-        );
-
-        if (String(ultimoPedidoConfirmado.id) === pedidoOcultado) {
-          return;
-        }
-
-        setPedido(ultimoPedidoConfirmado);
-        setMensagem("Compra realizada com sucesso!");
-
-        localStorage.setItem(
-          "pedidoConfirmado",
-          JSON.stringify(ultimoPedidoConfirmado)
-        );
-      } catch (erro) {
-        console.error("Erro ao consultar pedidos:", erro);
-
-        const pedidoSalvo = localStorage.getItem("pedidoConfirmado");
-
-        if (pedidoSalvo) {
-          const dadosPedido = JSON.parse(pedidoSalvo);
-          const pedidoOcultado = localStorage.getItem(
-            "pedidoConfirmadoOcultado"
-          );
-
-          if (String(dadosPedido.id) !== pedidoOcultado) {
-            setPedido(dadosPedido);
-            setMensagem("Compra realizada com sucesso!");
-          }
-        }
-      }
-    }
+    
 
     carregarCarrinho();
     carregarUltimoPedido();
